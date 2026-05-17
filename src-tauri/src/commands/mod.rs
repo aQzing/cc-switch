@@ -27,6 +27,7 @@ pub mod skill;
 mod stream_check;
 mod subscription;
 mod sync_support;
+mod sub2api;
 
 mod lightweight;
 mod usage;
@@ -59,6 +60,8 @@ pub use settings::*;
 pub use skill::*;
 pub use stream_check::*;
 pub use subscription::*;
+pub use sync_support::*;
+pub use sub2api::*;
 
 pub use lightweight::*;
 pub use usage::*;

@@ -44,6 +44,7 @@ import { ModelTestConfigPanel } from "@/components/usage/ModelTestConfigPanel";
 import { UsageDashboard } from "@/components/usage/UsageDashboard";
 import { LogConfigPanel } from "@/components/settings/LogConfigPanel";
 import { AuthCenterPanel } from "@/components/settings/AuthCenterPanel";
+import { Sub2ApiLoginDialog } from "@/components/Sub2ApiLoginDialog";
 import { useInstalledSkills } from "@/hooks/useSkills";
 import { useSettings } from "@/hooks/useSettings";
 import { useImportExport } from "@/hooks/useImportExport";
@@ -101,6 +102,7 @@ export function SettingsPage({
 
   const [activeTab, setActiveTab] = useState<string>("general");
   const [showRestartPrompt, setShowRestartPrompt] = useState(false);
+  const [showSub2ApiDialog, setShowSub2ApiDialog] = useState(false);
 
   useEffect(() => {
     if (open) {
@@ -272,6 +274,35 @@ export function SettingsPage({
                   className="space-y-6"
                 >
                   <AuthCenterPanel />
+
+                  {/* Sub2API Integration */}
+                  <div className="rounded-xl glass-card overflow-hidden">
+                    <div className="px-6 py-4 flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <span className="text-lg">🔗</span>
+                        <div>
+                          <h3 className="text-base font-semibold">
+                            Sub2API 服务
+                          </h3>
+                          <p className="text-sm text-muted-foreground">
+                            登录后一键配置 Codex、OpenCode 等 Agent
+                          </p>
+                        </div>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setShowSub2ApiDialog(true)}
+                      >
+                        配置
+                      </Button>
+                    </div>
+                  </div>
+
+                  <Sub2ApiLoginDialog
+                    open={showSub2ApiDialog}
+                    onOpenChange={setShowSub2ApiDialog}
+                  />
                 </motion.div>
               </TabsContent>
 

@@ -27,6 +27,7 @@ mod provider;
 mod provider_defaults;
 mod proxy;
 mod services;
+mod sub2api;
 mod session_manager;
 mod settings;
 mod store;
@@ -1156,6 +1157,12 @@ pub fn run() {
             commands::rename_db_backup,
             commands::delete_db_backup,
             commands::sync_current_providers_live,
+            // Sub2API integration
+            commands::sub2api_login,
+            commands::sub2api_logout,
+            commands::sub2api_get_status,
+            commands::sub2api_list_keys,
+            commands::sub2api_sync_config,
             // Deep link import
             commands::parse_deeplink,
             commands::merge_deeplink_config,
