@@ -93,13 +93,10 @@ pub fn sync_to_opencode(base_url: &str, api_key: &str) -> Result<(), String> {
 
     // Add/update ccswitch provider
     let provider_config = serde_json::json!({
-        "@ai-sdk/openai-compatible",
-        {
-            "name": "Sub2API",
-            "npm": "@ai-sdk/openai-compatible",
-            "apiKey": api_key,
-            "baseURL": format!("{}/v1", clean_url),
-        }
+        "name": "Sub2API",
+        "npm": "@ai-sdk/openai-compatible",
+        "apiKey": api_key,
+        "baseURL": format!("{}/v1", clean_url),
     });
 
     // Set as default model provider if no default exists
@@ -144,7 +141,7 @@ pub fn sync_to_hermes(base_url: &str, api_key: &str) -> Result<(), String> {
         for line in &lines {
             if line.trim_start().starts_with("base_url:") && !found_base_url {
                 let indent = line.len() - line.trim_start().len();
-                new_lines.push(format!("{}base_url: "{}/v1"", " ".repeat(indent), clean_url));
+                new_lines.push(format!("{}base_url: \"{}/v1\"", " ".repeat(indent), clean_url));
                 found_base_url = true;
             } else {
                 new_lines.push(line.to_string());
@@ -153,7 +150,7 @@ pub fn sync_to_hermes(base_url: &str, api_key: &str) -> Result<(), String> {
         config_str = new_lines.join("\n");
     } else {
         // Append base_url under model section
-        config_str.push_str(&format!("  base_url: "{}/v1"\n", clean_url));
+        config_str.push_str(&format!("  base_url: \"{}/v1\"\n", clean_url));
     }
 
     if config_str.contains("api_key:") {
@@ -163,7 +160,7 @@ pub fn sync_to_hermes(base_url: &str, api_key: &str) -> Result<(), String> {
         for line in &lines {
             if line.trim_start().starts_with("api_key:") && !found {
                 let indent = line.len() - line.trim_start().len();
-                new_lines.push(format!("{}api_key: "{}"", " ".repeat(indent), api_key));
+                new_lines.push(format!("{}api_key: \"{}\"", " ".repeat(indent), api_key));
                 found = true;
             } else {
                 new_lines.push(line.to_string());
@@ -171,7 +168,7 @@ pub fn sync_to_hermes(base_url: &str, api_key: &str) -> Result<(), String> {
         }
         config_str = new_lines.join("\n");
     } else {
-        config_str.push_str(&format!("  api_key: "{}"\n", api_key));
+        config_str.push_str(&format!("  api_key: \"{}\"\n", api_key));
     }
 
     // Also update .env file

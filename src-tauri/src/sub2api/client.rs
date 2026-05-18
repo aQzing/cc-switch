@@ -212,11 +212,11 @@ impl Sub2ApiClient {
 
         // Try to extract the items array — could be { "data": [...] } or just [...]
         let items: Vec<ApiKeyItem> = if let Some(arr) = data_value.as_array() {
-            serde_json::from_value(arr.clone())
+            serde_json::from_value(serde_json::Value::Array(arr.clone()))
                 .map_err(|e| format!("Parse items error: {}", e))?
         } else if let Some(data_obj) = data_value.get("data") {
             if let Some(arr) = data_obj.as_array() {
-                serde_json::from_value(arr.clone())
+                serde_json::from_value(serde_json::Value::Array(arr.clone()))
                     .map_err(|e| format!("Parse items error: {}", e))?
             } else {
                 return Err("Unexpected data format".into());

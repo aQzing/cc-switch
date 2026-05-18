@@ -69,9 +69,9 @@ pub async fn sub2api_get_status() -> Result<Sub2ApiStatus, String> {
     match auth::load_auth() {
         Some(auth) => Ok(Sub2ApiStatus {
             logged_in: true,
+            expired: auth::is_token_expired(&auth),
             email: Some(auth.email),
             base_url: Some(auth.base_url),
-            expired: auth::is_token_expired(&auth),
         }),
         None => Ok(Sub2ApiStatus {
             logged_in: false,
